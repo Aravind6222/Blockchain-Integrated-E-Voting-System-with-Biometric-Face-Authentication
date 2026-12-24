@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E-Voting</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div id="wrapper">
+  <div id="header"><div id="logo"><center><font size="4" color="yellow">Blockchain E-Voting Done Right: Privacy and Transparency with Public Blockchain</font></center></div></div>
+  <div id="menu">
+    <ul><center>
+    {% if user.is_staff %}
+      <li><a href="{% url 'AddParty' %}">Add Party Details</a></li>
+      <li><a href="{% url 'ViewParty' %}">View Party Details</a></li>
+      <li><a href="{% url 'ViewVotes' %}">View Votes</a></li>
+    {% elif request.session.voter_id %}
+      <li><a href="{% url 'CastVote' %}">Cast Your Vote</a></li>
+    {% else %}
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'Admin' %}">Admin Login</a></li>
+      <li><a href="{% url 'Login' %}">User Login</a></li>
+      <li><a href="{% url 'Register' %}">Register Here</a></li>
+    {% endif %}
+    </center></ul>
+    <br class="clearfix">
+  </div>
+  <div id="splash"><img class="pic" src="{% static 'images/investor.jpg' %}" width="870" height="230" alt=""></div>
+  <center>
+  {% if user.is_staff or request.session.voter_id %}
+    <form method="post" action="{% url 'Logout' %}">{% csrf_token %}<input type="submit" value="Logout"></form>
+  {% endif %}
+  {% if data %}<p>{{ data }}</p>{% endif %}
+  {% block content %}{% endblock %}
+  </center>
+</div>
+</body>
+</html>

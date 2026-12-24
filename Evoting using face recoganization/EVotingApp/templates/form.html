@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ title }}</h3>
+<form method="post"{% if upload %} enctype="multipart/form-data"{% endif %}>
+  {% csrf_token %}
+  <table>
+  {% if login %}
+    <tr><th><label for="u">Username</label></th><td><input id="u" name="username" maxlength="150" required></td></tr>
+    <tr><th><label for="p">Password</label></th><td><input id="p" type="password" name="password" required></td></tr>
+  {% else %}
+    {{ form.as_table }}
+  {% endif %}
+  </table>
+  <input type="submit" value="{{ button }}">
+</form>
+{% endblock %}

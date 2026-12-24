@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h3>Face capture</h3>
+<div id="camera"></div>
+<p><button type="button" id="snap">Take Snapshot</button></p>
+<div id="preview">Your captured image will appear here.</div>
+<form method="post" action="{% url action %}">
+  {% csrf_token %}
+  <input type="hidden" name="image" id="image">
+  <p><input type="submit" id="send" value="{{ button }}" disabled></p>
+</form>
+<script src="{% static 'webcam.min.js' %}"></script>
+<script>
+Webcam.set({width: 320, height: 240, image_format: 'jpeg', jpeg_quality: 90});
+Webcam.attach('#camera');
+document.getElementById('snap').addEventListener('click', function () {
+  Webcam.snap(function (uri) {
+    document.getElementById('image').value = uri;
+    var picture = new Image();
+    picture.src = uri;
+    document.getElementById('preview').replaceChildren(picture);
+    document.getElementById('send').disabled = false;
+  });
+});
+</script>
+{% endblock %}

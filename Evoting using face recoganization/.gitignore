@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+secret_key.txt
+db.sqlite3
+ledger.json
+face_profiles/
+voterimages/
+EVotingApp/static/parties/

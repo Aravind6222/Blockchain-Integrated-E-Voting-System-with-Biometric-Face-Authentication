@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>OTP Validation</h3>
+<form method="post" action="{% url 'OTPAction' %}">
+  {% csrf_token %}
+  <label>Your OTP <input name="t1" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" required></label>
+  <input type="submit" value="Submit">
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<table border="1">
+  <tr><th>Candidate Name</th><th>Party Name</th><th>Area Name</th><th>Image</th>{% if voting %}<th>Cast Vote</th>{% endif %}{% if results %}<th>Vote Count</th>{% endif %}</tr>
+  {% for party in parties %}
+  <tr>
+    <td>{{ party.candidatename }}</td><td>{{ party.partyname }}</td><td>{{ party.areaname }}</td>
+    <td><img src="{% static 'parties/' %}{{ party.image }}" width="200" height="200" alt="{{ party.candidatename }}"></td>
+    {% if voting %}<td><form method="post" action="{% url 'FinishVote' %}">{% csrf_token %}<input type="hidden" name="candidate" value="{{ party.pk }}"><input type="submit" value="Vote"></form></td>{% endif %}
+    {% if results %}<td>{{ party.votes }}</td>{% endif %}
+  </tr>
+  {% empty %}<tr><td colspan="6">No candidates yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
